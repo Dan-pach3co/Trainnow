@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="image-section">
+            <!-- Asegúrate de tener esta imagen en static/images/gym_image.jpg -->
+            <img src="{{ url_for('static', filename='images/gym_image.jpeg') }}" alt="Gimnasio">
+        </div>
+        <div class="form-section">
+            <div class="form-wrapper">
+                <div class="logo">
+                    <!-- Logo similar al del diseño -->
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16.29 16.29L15.58 15.58C15.21 15.21 14.72 15 14.21 15H9.79C9.28 15 8.79 15.21 8.42 15.58L7.71 16.29C7.32 16.68 7.32 17.32 7.71 17.71C8.1 18.1 8.73 18.1 9.12 17.71L9.79 17H14.21L14.88 17.71C15.27 18.1 15.9 18.1 16.29 17.71C16.68 17.32 16.68 16.68 16.29 16.29ZM15 12C15 13.66 13.66 15 12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12Z" fill="url(#paint0_linear_1_2)"/>
+                        <defs>
+                        <linearGradient id="paint0_linear_1_2" x1="2" y1="12" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#22D3EE"/>
+                        <stop offset="1" stop-color="#047857"/>
+                        </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h2>Iniciar Sesión</h2>
+
+                <!-- Mensajes de error/éxito -->
+                {% with messages = get_flashed_messages() %} {% if messages %}
+                <div class="flash-message">{{ messages[0] }}</div>
+                {% endif %} {% endwith %}
+
+                <form action="/login" method="post">
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="jane@trainer.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="separator">O continúe con</div>
+
+                    <button type="button" class="google-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo">
+                        Continuar con Google
+                    </button>
+
+                    <button type="submit" class="submit-btn">Iniciar Sesión</button>
+                </form>
+
+                <p class="form-link">¿No tienes una cuenta? <a href="{{ url_for('register') }}">Regístrate</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
